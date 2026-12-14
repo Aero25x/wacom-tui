@@ -63,7 +63,16 @@ modules, X11 tools or a heavy GUI.
 
 ## Install
 
-You need Docker (the build runs inside a container, never on your host toolchain) and Hyprland.
+**Arch Linux (AUR)**, once published:
+
+```bash
+yay -S wacom-tui-git      # or wacom-tui-bin for the prebuilt binary
+```
+
+**Prebuilt binary:** download the tarball from [Releases](https://github.com/Aero25x/wacom-tui/releases),
+check it against the `.sha256` file, then `install -Dm755 wacom-tui ~/.local/bin/wacom-tui`.
+
+**From source.** You need Docker (the build runs inside a container, never on your host toolchain) and Hyprland.
 
 ```bash
 git clone https://github.com/Aero25x/wacom-tui.git && cd wacom-tui

@@ -1,0 +1,46 @@
+# Maintainer: Aero25x <Aero25x@users.noreply.github.com>
+pkgname=wacom-tui-git
+_pkgname=wacom-tui
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Terminal UI and tiny daemon to map Wacom tablet buttons, ring and area on Hyprland"
+arch=('x86_64' 'aarch64')
+url="https://github.com/Aero25x/wacom-tui"
+license=('MIT')
+depends=('gcc-libs' 'glibc')
+makedepends=('cargo' 'git')
+optdepends=('hyprland: the compositor this tool targets')
+provides=("$_pkgname")
+conflicts=("$_pkgname" "$_pkgname-bin")
+source=("git+$url.git")
+sha256sums=('SKIP')
+
+pkgver() {
+  cd "$_pkgname"
+  printf "0.1.0.r%s.%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
+}
+
+prepare() {
+  cd "$_pkgname"
+  export RUSTUP_TOOLCHAIN=stable
+  cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
+}
+
+build() {
+  cd "$_pkgname"
+  export RUSTUP_TOOLCHAIN=stable CARGO_TARGET_DIR=target
+  cargo build --frozen --release
+}
+
+check() {
+  cd "$_pkgname"
+  export RUSTUP_TOOLCHAIN=stable
+  cargo test --frozen
+}
+
+package() {
+  cd "$_pkgname"
+  install -Dm755 target/release/wacom-tui "$pkgdir/usr/bin/wacom-tui"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
+}
