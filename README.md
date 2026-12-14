@@ -8,6 +8,11 @@ All from a fast terminal UI, with a tiny background daemon.
 
 `Rust` · `~1.4 MB binary` · `no drivers` · `MIT` · `fully open source`
 
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+![Rust](https://img.shields.io/badge/rust-1.80%2B-orange)
+![Hyprland](https://img.shields.io/badge/Hyprland-Wayland-58E1FF)
+![Platform](https://img.shields.io/badge/platform-Linux-lightgrey)
+
 </div>
 
 ---
@@ -61,11 +66,13 @@ modules, X11 tools or a heavy GUI.
 You need Docker (the build runs inside a container, never on your host toolchain) and Hyprland.
 
 ```bash
-git clone <this repository> && cd wacom-tui
+git clone https://github.com/Aero25x/wacom-tui.git && cd wacom-tui
 scripts/dev.sh fetch                      # download dependencies (network on)
 scripts/dev.sh build                      # build offline in a hardened container
 install -Dm755 target/release/wacom-tui ~/.local/bin/wacom-tui
 ```
+
+Prefer your own toolchain? `cargo build --release --locked` works too (Rust 1.80+).
 
 Your user must be in the `input` group to read the pad (log in again after adding it).
 Check everything with `wacom-tui doctor`.
@@ -77,6 +84,12 @@ exec-once = wacom-tui daemon
 ```
 
 Or press **`D`** inside the TUI to start it right now.
+
+## Works with
+
+Any tablet the kernel `wacom` driver and libinput support (Intuos, Intuos Pro, Cintiq, One by Wacom and similar).
+Needs Hyprland (it uses Hyprland's IPC socket for focus and monitors). Tested on Arch Linux / Omarchy.
+Other Wayland compositors are not supported yet. Issues and PRs with your tablet model are welcome.
 
 ## Quick start
 
