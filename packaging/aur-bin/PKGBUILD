@@ -1,5 +1,4 @@
 # Maintainer: Aero25x <Aero25x@users.noreply.github.com>
-# Fill pkgver and the sha256 from the GitHub release (.sha256 asset), then run: makepkg --printsrcinfo > .SRCINFO
 pkgname=wacom-tui-bin
 _pkgname=wacom-tui
 pkgver=0.1.0
@@ -11,7 +10,7 @@ license=('MIT')
 provides=("$_pkgname")
 conflicts=("$_pkgname" "$_pkgname-git")
 source=("$url/releases/download/v$pkgver/$_pkgname-v$pkgver-x86_64-linux.tar.gz")
-sha256sums=('REPLACE_WITH_RELEASE_SHA256')
+sha256sums=('f164a64a183fb66c1724aa0a0bdcb8805af8989d41bb73e3d4383b6e7181ab95')
 
 package() {
   cd "$_pkgname-v$pkgver-x86_64-linux"
